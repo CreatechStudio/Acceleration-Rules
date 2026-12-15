@@ -60,7 +60,7 @@ def resolve_target_file_name(search_key: str, parsed_name: str | None, stems: di
 def normalize_matched_line(line: str, search_key: str) -> str:
     value = line.strip()
     value = re.sub(r',extended-matching$', '', value)
-    value = re.sub(r',extended-maching$', '', value)
+    value = re.sub(r',include-children$', '', value)
 
     escaped_key = re.escape(search_key)
     value = re.sub(rf',"{escaped_key}"(?=,no-resolve$|$)', '', value)
@@ -72,7 +72,7 @@ def normalize_matched_line(line: str, search_key: str) -> str:
 def match_rule_line(line: str, search_key: str) -> bool:
     value = line.strip()
     keys = [search_key, f'"{search_key}"']
-    suffixes = ['', ',extended-matching', ',extended-maching', ',no-resolve']
+    suffixes = ['', ',extended-matching', ',include-children', ',no-resolve']
 
     for key in keys:
         for suffix in suffixes:
