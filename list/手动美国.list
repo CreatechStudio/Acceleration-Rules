@@ -1,3 +1,4 @@
+PROTOCOL,STUN
 DOMAIN-SUFFIX,cloudflare-dns.com
 DOMAIN-SUFFIX,canada.ca
 DOMAIN-SUFFIX,gc.ca
